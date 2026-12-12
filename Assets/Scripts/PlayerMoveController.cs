@@ -4,10 +4,9 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
 public class PlayerMoveController : MonoBehaviour
 {
+    private PlayerInput _playerInput;
     private Rigidbody _rigidbody;
     private Animator _animator;
-
-    private Vector2 _moveInput;
 
     [Header("移動速度")]
     [SerializeField, Range(5f, 10f)] private float _moveSpeed = 5f;
@@ -26,14 +25,14 @@ public class PlayerMoveController : MonoBehaviour
     /// <param name="context"></param>
     public void OnMove(InputAction.CallbackContext context)
     {
-        _moveInput = context.ReadValue<Vector2>();
+        _playerInput = new PlayerInput(context);
     }
 
     void FixedUpdate()
     {
         // 2D入力を3D空間の移動方向へ変換
         Vector3 moveDirection =
-            new Vector3(_moveInput.x, 0f, _moveInput.y);
+            new Vector3(_playerInput.MoveInput.x, 0f, _playerInput.MoveInput.y);
 
         // 斜め移動が速くなりすぎないようにする
         if (moveDirection.sqrMagnitude > 1f)
