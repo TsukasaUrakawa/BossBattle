@@ -59,9 +59,7 @@ public class StateMachine
             _currentState.Enter();  // 新しいステートのEnterメソッドを呼び出す
         }
         else
-        {
             Debug.LogWarning($"ステート {newStateType} が見つかりません");
-        }
     }
 
     /// <summary>

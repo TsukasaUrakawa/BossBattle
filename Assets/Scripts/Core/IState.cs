@@ -1,3 +1,6 @@
+/// <summary>
+/// 全てのステートが実装するインターフェース
+/// </summary>
 public interface IState
 {
     /// <summary>
